@@ -1,0 +1,630 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+/* ==============================
+   THEME FONT
+   ============================== */
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/* ==============================
+   GLOBAL UTILITIES
+   ============================== */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ==============================
+   PUBLIC ALL PAGES MOBILE COMPACT
+   Berlaku untuk:
+   - Beranda
+   - Daftar
+   - Cek Status
+   - Pengumuman
+   - Sukses Pendaftaran
+   ============================== */
+@media (max-width: 640px) {
+    .public-compact,
+    .public-compact main {
+        font-size: 11px;
+    }
+
+    /* Container */
+    .public-compact .max-w-7xl,
+    .public-compact .max-w-6xl,
+    .public-compact .max-w-5xl,
+    .public-compact .max-w-4xl,
+    .public-compact .max-w-3xl,
+    .public-compact .max-w-2xl,
+    .public-compact .max-w-xl,
+    .public-compact .max-w-lg,
+    .public-compact .max-w-md {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    /* Typography */
+    .public-compact h1,
+    .public-compact h2,
+    .public-compact h3,
+    .public-compact h4 {
+        line-height: 1.2 !important;
+    }
+
+    .public-compact h1 {
+        font-size: 22px !important;
+    }
+
+    .public-compact h2 {
+        font-size: 20px !important;
+    }
+
+    .public-compact h3 {
+        font-size: 16px !important;
+    }
+
+    .public-compact h4 {
+        font-size: 14px !important;
+    }
+
+    .public-compact p {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    .public-compact .text-7xl,
+    .public-compact .text-6xl {
+        font-size: 28px !important;
+        line-height: 1.1 !important;
+    }
+
+    .public-compact .text-5xl {
+        font-size: 26px !important;
+        line-height: 1.1 !important;
+    }
+
+    .public-compact .text-4xl {
+        font-size: 23px !important;
+        line-height: 1.15 !important;
+    }
+
+    .public-compact .text-3xl {
+        font-size: 20px !important;
+        line-height: 1.15 !important;
+    }
+
+    .public-compact .text-2xl {
+        font-size: 17px !important;
+        line-height: 1.2 !important;
+    }
+
+    .public-compact .text-xl {
+        font-size: 15px !important;
+        line-height: 1.2 !important;
+    }
+
+    .public-compact .text-lg {
+        font-size: 13px !important;
+        line-height: 1.3 !important;
+    }
+
+    .public-compact .text-base {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    .public-compact .text-sm {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Section spacing */
+    .public-compact .py-24,
+    .public-compact .py-20,
+    .public-compact .py-16,
+    .public-compact .py-14,
+    .public-compact .py-12,
+    .public-compact .py-10 {
+        padding-top: 22px !important;
+        padding-bottom: 22px !important;
+    }
+
+    .public-compact .pt-24,
+    .public-compact .pt-20,
+    .public-compact .pt-16,
+    .public-compact .pt-14,
+    .public-compact .pt-12,
+    .public-compact .pt-10 {
+        padding-top: 22px !important;
+    }
+
+    .public-compact .pb-24,
+    .public-compact .pb-20,
+    .public-compact .pb-16,
+    .public-compact .pb-14,
+    .public-compact .pb-12,
+    .public-compact .pb-10 {
+        padding-bottom: 22px !important;
+    }
+
+    /* Card padding */
+    .public-compact .p-10,
+    .public-compact .p-9,
+    .public-compact .p-8,
+    .public-compact .p-7,
+    .public-compact .p-6,
+    .public-compact .p-5,
+    .public-compact .p-4 {
+        padding: 11px !important;
+    }
+
+    .public-compact .px-10,
+    .public-compact .px-9,
+    .public-compact .px-8,
+    .public-compact .px-7,
+    .public-compact .px-6,
+    .public-compact .px-5,
+    .public-compact .px-4 {
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+    }
+
+    .public-compact .py-8,
+    .public-compact .py-7,
+    .public-compact .py-6,
+    .public-compact .py-5,
+    .public-compact .py-4,
+    .public-compact .py-3 {
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
+    }
+
+    /* Margin */
+    .public-compact .mt-10,
+    .public-compact .mt-9,
+    .public-compact .mt-8,
+    .public-compact .mt-7,
+    .public-compact .mt-6,
+    .public-compact .mt-5 {
+        margin-top: 12px !important;
+    }
+
+    .public-compact .mb-10,
+    .public-compact .mb-9,
+    .public-compact .mb-8,
+    .public-compact .mb-7,
+    .public-compact .mb-6,
+    .public-compact .mb-5 {
+        margin-bottom: 12px !important;
+    }
+
+    .public-compact .space-y-10 > :not([hidden]) ~ :not([hidden]),
+    .public-compact .space-y-9 > :not([hidden]) ~ :not([hidden]),
+    .public-compact .space-y-8 > :not([hidden]) ~ :not([hidden]),
+    .public-compact .space-y-7 > :not([hidden]) ~ :not([hidden]),
+    .public-compact .space-y-6 > :not([hidden]) ~ :not([hidden]),
+    .public-compact .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 10px !important;
+    }
+
+    /* Gap */
+    .public-compact .gap-10,
+    .public-compact .gap-9,
+    .public-compact .gap-8,
+    .public-compact .gap-7,
+    .public-compact .gap-6 {
+        gap: 10px !important;
+    }
+
+    .public-compact .gap-5,
+    .public-compact .gap-4 {
+        gap: 8px !important;
+    }
+
+    /* Rounded */
+    .public-compact .rounded-\[2rem\],
+    .public-compact .rounded-3xl {
+        border-radius: 16px !important;
+    }
+
+    .public-compact .rounded-2xl {
+        border-radius: 12px !important;
+    }
+
+    .public-compact .rounded-xl {
+        border-radius: 10px !important;
+    }
+
+    /* Form */
+    .public-compact label {
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .public-compact input,
+    .public-compact select,
+    .public-compact textarea {
+        font-size: 11px !important;
+        padding: 8px 10px !important;
+        border-radius: 10px !important;
+        min-height: auto !important;
+    }
+
+    .public-compact input[type="file"] {
+        padding: 7px !important;
+    }
+
+    .public-compact textarea {
+        min-height: 80px !important;
+    }
+
+    .public-compact input[type="radio"],
+    .public-compact input[type="checkbox"] {
+        width: 14px !important;
+        height: 14px !important;
+        padding: 0 !important;
+    }
+
+    /* Button */
+    .public-compact a,
+    .public-compact button {
+        font-size: 11px !important;
+    }
+
+    .public-compact .px-8.py-4,
+    .public-compact .px-7.py-4,
+    .public-compact .px-6.py-3,
+    .public-compact .px-5.py-3,
+    .public-compact .px-4.py-2 {
+        padding: 8px 11px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Table */
+    .public-compact table {
+        font-size: 10.5px !important;
+    }
+
+    .public-compact th,
+    .public-compact td {
+        padding: 7px 8px !important;
+        white-space: nowrap;
+    }
+
+    /* Badge */
+    .public-compact .rounded-full {
+        padding: 3px 8px !important;
+        font-size: 10px !important;
+    }
+
+    /* Icon box */
+    .public-compact .w-16,
+    .public-compact .h-16 {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .public-compact .w-14,
+    .public-compact .h-14 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .public-compact .w-12,
+    .public-compact .h-12 {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .public-compact .w-10,
+    .public-compact .h-10 {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    /* Shadow */
+    .public-compact .shadow-2xl {
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    .public-compact .shadow-xl {
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    /* Grid form */
+    .public-compact .grid {
+        row-gap: 10px !important;
+    }
+
+    /* Footer */
+    .public-compact footer {
+        margin-top: 18px !important;
+    }
+
+    /* Mobile bottom nav */
+    .public-compact nav.fixed a {
+        font-size: 10px !important;
+    }
+
+    .public-compact nav.fixed span.text-base {
+        font-size: 15px !important;
+    }
+}
+
+/* ==============================
+   ADMIN MOBILE COMPACT MODE
+   Berlaku untuk semua halaman admin
+   ============================== */
+@media (max-width: 640px) {
+    .admin-mobile,
+    .admin-mobile main {
+        font-size: 11px;
+    }
+
+    /* Typography */
+    .admin-mobile h1,
+    .admin-mobile h2,
+    .admin-mobile h3,
+    .admin-mobile h4 {
+        line-height: 1.2 !important;
+    }
+
+    .admin-mobile h1 {
+        font-size: 18px !important;
+    }
+
+    .admin-mobile h2 {
+        font-size: 17px !important;
+    }
+
+    .admin-mobile h3 {
+        font-size: 14px !important;
+    }
+
+    .admin-mobile h4 {
+        font-size: 13px !important;
+    }
+
+    .admin-mobile p {
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+    }
+
+    .admin-mobile .text-5xl {
+        font-size: 24px !important;
+        line-height: 1.1 !important;
+    }
+
+    .admin-mobile .text-4xl {
+        font-size: 22px !important;
+        line-height: 1.1 !important;
+    }
+
+    .admin-mobile .text-3xl {
+        font-size: 20px !important;
+        line-height: 1.1 !important;
+    }
+
+    .admin-mobile .text-2xl {
+        font-size: 17px !important;
+        line-height: 1.2 !important;
+    }
+
+    .admin-mobile .text-xl {
+        font-size: 15px !important;
+        line-height: 1.2 !important;
+    }
+
+    .admin-mobile .text-lg {
+        font-size: 14px !important;
+        line-height: 1.2 !important;
+    }
+
+    .admin-mobile .text-base {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    .admin-mobile .text-sm {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Rounded */
+    .admin-mobile .rounded-\[2rem\],
+    .admin-mobile .rounded-3xl {
+        border-radius: 14px !important;
+    }
+
+    .admin-mobile .rounded-2xl {
+        border-radius: 10px !important;
+    }
+
+    .admin-mobile .rounded-xl {
+        border-radius: 9px !important;
+    }
+
+    /* Padding */
+    .admin-mobile .p-10,
+    .admin-mobile .p-9,
+    .admin-mobile .p-8,
+    .admin-mobile .p-7,
+    .admin-mobile .p-6,
+    .admin-mobile .p-5,
+    .admin-mobile .p-4 {
+        padding: 10px !important;
+    }
+
+    .admin-mobile .px-10,
+    .admin-mobile .px-9,
+    .admin-mobile .px-8,
+    .admin-mobile .px-7,
+    .admin-mobile .px-6,
+    .admin-mobile .px-5,
+    .admin-mobile .px-4 {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .admin-mobile .py-6,
+    .admin-mobile .py-5,
+    .admin-mobile .py-4,
+    .admin-mobile .py-3 {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    /* Spacing */
+    .admin-mobile .space-y-8 > :not([hidden]) ~ :not([hidden]),
+    .admin-mobile .space-y-7 > :not([hidden]) ~ :not([hidden]),
+    .admin-mobile .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 10px !important;
+    }
+
+    .admin-mobile .space-y-5 > :not([hidden]) ~ :not([hidden]),
+    .admin-mobile .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 8px !important;
+    }
+
+    .admin-mobile .gap-8,
+    .admin-mobile .gap-7,
+    .admin-mobile .gap-6 {
+        gap: 10px !important;
+    }
+
+    .admin-mobile .gap-5 {
+        gap: 8px !important;
+    }
+
+    .admin-mobile .gap-4 {
+        gap: 7px !important;
+    }
+
+    .admin-mobile .gap-3 {
+        gap: 6px !important;
+    }
+
+    /* Form */
+    .admin-mobile label {
+        font-size: 10.5px !important;
+    }
+
+    .admin-mobile input,
+    .admin-mobile select,
+    .admin-mobile textarea {
+        font-size: 11px !important;
+        padding: 7px 9px !important;
+        border-radius: 10px !important;
+        min-height: auto !important;
+    }
+
+    .admin-mobile textarea {
+        min-height: 80px !important;
+    }
+
+    .admin-mobile input[type="radio"],
+    .admin-mobile input[type="checkbox"] {
+        width: 14px !important;
+        height: 14px !important;
+        padding: 0 !important;
+    }
+
+    /* Button */
+    .admin-mobile a,
+    .admin-mobile button {
+        font-size: 10.5px !important;
+    }
+
+    .admin-mobile .px-8.py-4,
+    .admin-mobile .px-7.py-4,
+    .admin-mobile .px-6.py-3,
+    .admin-mobile .px-5.py-3,
+    .admin-mobile .px-4.py-2 {
+        padding: 7px 9px !important;
+        border-radius: 9px !important;
+    }
+
+    /* Table */
+    .admin-mobile table {
+        font-size: 10.5px !important;
+    }
+
+    .admin-mobile th,
+    .admin-mobile td {
+        padding: 7px 8px !important;
+        white-space: nowrap;
+    }
+
+    /* Badge */
+    .admin-mobile .rounded-full {
+        padding: 2px 7px !important;
+        font-size: 9.5px !important;
+    }
+
+    /* Chart */
+    .admin-mobile canvas {
+        max-height: 200px !important;
+    }
+
+    /* Icon box */
+    .admin-mobile .w-20,
+    .admin-mobile .h-20 {
+        width: 54px !important;
+        height: 54px !important;
+    }
+
+    .admin-mobile .w-16,
+    .admin-mobile .h-16 {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .admin-mobile .w-14,
+    .admin-mobile .h-14 {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .admin-mobile .w-12,
+    .admin-mobile .h-12 {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .admin-mobile .w-10,
+    .admin-mobile .h-10 {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    /* Footer */
+    .admin-mobile footer {
+        font-size: 10.5px !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    /* Shadow */
+    .admin-mobile .shadow-2xl {
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16) !important;
+    }
+
+    .admin-mobile .shadow-xl {
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14) !important;
+    }
+}
